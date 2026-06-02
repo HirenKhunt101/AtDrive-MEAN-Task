@@ -1,0 +1,32 @@
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <a routerLink="/" class="brand-link">
+          <span class="brand-icon">◆</span>
+          <span class="brand-text">MEAN Store</span>
+        </a>
+      </div>
+      <div class="navbar-links">
+        <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">
+          <span class="nav-icon">📊</span> Dashboard
+        </a>
+        <a routerLink="/products" routerLinkActive="active" class="nav-link">
+          <span class="nav-icon">📦</span> Products
+        </a>
+        @if (authService.isLoggedIn$ | async) {
+          <a routerLink="/orders" routerLinkActive="active" class="nav-link">
+            <span class="nav-icon">📋</span> Orders
+          </a>
+        }
+      </div>
+      <div class="navbar-auth">
+        @if (authService.isLoggedIn$ | async) {
+          <span class="user-badge">
+            👤 {{ authService.getUser()?.username }}
+          </span>
+          <button class="btn btn-outline" (click)="logout()">Logout</button>
+        } @else {
+          <a routerLink="/login" routerLinkActive="active" class="btn btn-outline">Login</a>
+          <a routerLink="/register" routerLinkActive="active" class="btn btn-primary">Sign Up</a>
+        }
+      </div>
+    </nav>

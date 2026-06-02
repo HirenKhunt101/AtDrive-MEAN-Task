@@ -1,0 +1,71 @@
+<div class="page-container">
+  <div class="form-wrapper">
+    <div class="form-header">
+      <h2>{{ isEditMode ? 'Edit Order' : 'Create New Order' }}</h2>
+      <p>{{ isEditMode ? 'Update order details' : 'Select products to create an order' }}</p>
+    </div>
+
+    <div class="content-state" *ngIf="isLoading">
+      <div class="loader"></div>
+      <p>Loading data...</p>
+    </div>
+
+    <div class="content-state error-state" *ngIf="!isLoading && loadError">
+      <div class="error-icon">⚠️</div>
+      <p>{{ loadError }}</p>
+      <a routerLink="/orders" class="btn btn-outline mt-3">Back to Orders</a>
+    </div>
+
+    <form (ngSubmit)="onSubmit(orderForm)" #orderForm="ngForm" *ngIf="!isLoading && !loadError" class="custom-form">
+
+      <div class="products-section">
+        <div class="section-title">
+          <h3>Available Products</h3>
+          <span class="selection-count">{{ selectedProducts.length }} selected</span>
+        </div>
+
+        <div class="products-grid">
+          <div class="product-select-card" *ngFor="let product of availableProducts"
+            [class.selected]="isProductSelected(product._id!)" (click)="toggleProductSelection(product)">
+
+            <div class="selection-indicator">
+              <span class="check-icon" *ngIf="isProductSelected(product._id!)">✓</span>
+            </div>
+
+            <div class="product-info">
+              <h4>{{ product.name }}</h4>
+              <p class="product-price">${{ product.price.toFixed(2) }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="validation-error" *ngIf="orderForm.submitted && selectedProducts.length === 0">
+          Please select at least one product.
+        </div>
+      </div>
+
+      <div class="order-summary">
+        <div class="summary-row">
+          <span>Total Items:</span>
+          <span>{{ selectedProducts.length }}</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total Amount:</span>
+          <span>${{ totalAmount.toFixed(2) }}</span>
+        </div>
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <div class="form-actions">
+        <a routerLink="/orders" class="btn btn-outline">Cancel</a>
+        <button type="submit" class="btn btn-primary" [disabled]="isSaving || selectedProducts.length === 0">
+          <span *ngIf="!isSaving">{{ isEditMode ? 'Update Order' : 'Place Order' }}</span>
+          <span *ngIf="isSaving" class="loader small-loader"></span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

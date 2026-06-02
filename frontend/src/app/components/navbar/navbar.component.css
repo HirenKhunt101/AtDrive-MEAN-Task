@@ -1,0 +1,107 @@
+    .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 2rem;
+        height: 64px;
+        background: rgba(15, 15, 25, 0.85);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .navbar-brand .brand-link {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        color: #fff;
+        font-weight: 700;
+        font-size: 1.25rem;
+    }
+
+    .brand-icon {
+        color: #6C63FF;
+        font-size: 1.4rem;
+    }
+
+    .navbar-links {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.5rem 1rem;
+        color: rgba(255, 255, 255, 0.65);
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+
+    .nav-link:hover {
+        color: #fff;
+        background: rgba(108, 99, 255, 0.1);
+    }
+
+    .nav-link.active {
+        color: #6C63FF;
+        background: rgba(108, 99, 255, 0.12);
+    }
+
+    .nav-icon {
+        font-size: 1rem;
+    }
+
+    .navbar-auth {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .user-badge {
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 0.88rem;
+        padding: 0.35rem 0.75rem;
+        background: rgba(108, 99, 255, 0.1);
+        border-radius: 20px;
+        border: 1px solid rgba(108, 99, 255, 0.2);
+    }
+
+    .btn {
+        padding: 0.45rem 1.1rem;
+        border-radius: 8px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        border: none;
+    }
+
+    .btn-outline {
+        color: rgba(255, 255, 255, 0.75);
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-outline:hover {
+        border-color: #6C63FF;
+        color: #6C63FF;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #6C63FF, #4F46E5);
+        color: #fff;
+    }
+
+    .btn-primary:hover {
+        box-shadow: 0 4px 15px rgba(108, 99, 255, 0.4);
+        transform: translateY(-1px);
+    }

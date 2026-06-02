@@ -1,0 +1,38 @@
+<div class="page-container">
+    <div class="page-header">
+        <h2>Products</h2>
+        <a routerLink="/products/new" class="btn btn-primary">
+            <span class="icon">+</span> Add Product
+        </a>
+    </div>
+
+    <div class="content-state" *ngIf="isLoading">
+        <div class="loader"></div>
+        <p>Loading products...</p>
+    </div>
+
+    <div class="content-state" *ngIf="!isLoading && error">
+        <div class="error-icon">⚠️</div>
+        <p>{{ error }}</p>
+        <button class="btn btn-outline" (click)="loadProducts()">Try Again</button>
+    </div>
+
+    <div class="content-state empty-state" *ngIf="!isLoading && !error && products.length === 0">
+        <div class="empty-icon">📦</div>
+        <h3>No Products Found</h3>
+        <p>Get started by adding your first product.</p>
+        <a routerLink="/products/new" class="btn btn-primary mt-3">Add Product</a>
+    </div>
+
+    <div class="grid-container" *ngIf="!isLoading && !error && products.length > 0">
+        <div class="product-card" *ngFor="let product of products">
+            <div class="product-price">${{ product.price.toFixed(2) }}</div>
+            <h3 class="product-name">{{ product.name }}</h3>
+            <p class="product-desc">{{ product.description || 'No description available.' }}</p>
+            <div class="product-actions">
+                <a [routerLink]="['/products/edit', product._id]" class="btn-icon edit" title="Edit">✏️</a>
+                <button (click)="deleteProduct(product._id!)" class="btn-icon delete" title="Delete">🗑️</button>
+            </div>
+        </div>
+    </div>
+</div>

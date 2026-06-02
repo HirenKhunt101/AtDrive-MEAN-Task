@@ -1,0 +1,62 @@
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h2>Create Account</h2>
+          <p>Sign up to get started</p>
+        </div>
+
+        <form (ngSubmit)="onSubmit(registerForm)" #registerForm="ngForm" class="auth-form">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              ngModel
+              required
+              minlength="3"
+              maxlength="50"
+              class="form-control"
+              placeholder="Choose a username"
+              #username="ngModel"
+            />
+            <div *ngIf="username.invalid && (username.dirty || username.touched)" class="validation-error">
+              <small *ngIf="username.errors?.['required']">Username is required.</small>
+              <small *ngIf="username.errors?.['minlength']">Username must be at least 3 characters.</small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              ngModel
+              required
+              minlength="6"
+              class="form-control"
+              placeholder="Create a password"
+              #password="ngModel"
+            />
+            <div *ngIf="password.invalid && (password.dirty || password.touched)" class="validation-error">
+              <small *ngIf="password.errors?.['required']">Password is required.</small>
+              <small *ngIf="password.errors?.['minlength']">Password must be at least 6 characters.</small>
+            </div>
+          </div>
+
+          <div class="error-message" *ngIf="errorMessage">
+            {{ errorMessage }}
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" [disabled]="!registerForm.valid || isLoading">
+            <span *ngIf="!isLoading">Sign Up</span>
+            <span *ngIf="isLoading" class="loader"></span>
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          <p>Already have an account? <a routerLink="/login">Login</a></p>
+        </div>
+      </div>
+    </div>

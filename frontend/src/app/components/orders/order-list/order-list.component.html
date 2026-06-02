@@ -1,0 +1,51 @@
+<div class="page-container">
+  <div class="page-header">
+    <h2>Orders</h2>
+    <a routerLink="/orders/new" class="btn btn-primary">
+      <span class="icon">+</span> Create Order
+    </a>
+  </div>
+
+  <div class="content-state" *ngIf="isLoading">
+    <div class="loader"></div>
+    <p>Loading orders...</p>
+  </div>
+
+  <div class="content-state" *ngIf="!isLoading && error">
+    <div class="error-icon">⚠️</div>
+    <p>{{ error }}</p>
+    <button class="btn btn-outline" (click)="loadOrders()">Try Again</button>
+  </div>
+
+  <div class="content-state empty-state" *ngIf="!isLoading && !error && orders.length === 0">
+    <div class="empty-icon">🧾</div>
+    <h3>No Orders Found</h3>
+    <p>You haven't placed any orders yet.</p>
+    <a routerLink="/orders/new" class="btn btn-primary mt-3">Create Order</a>
+  </div>
+
+  <div class="order-list" *ngIf="!isLoading && !error && orders.length > 0">
+    <div class="order-item" *ngFor="let order of orders">
+      <div class="order-header">
+        <div class="order-id">Order #{{ getShortId(order._id) }}</div>
+        <div class="order-date">{{ order.createdAt | date:'medium' }}</div>
+      </div>
+
+      <div class="order-details">
+        <div class="order-info">
+          <span class="info-label">Items:</span>
+          <span class="info-value">{{ order.productIds.length || 0 }} product(s)</span>
+        </div>
+        <div class="order-total">
+          <span class="info-label">Total:</span>
+          <span class="total-amount">${{ order.totalAmount.toFixed(2) }}</span>
+        </div>
+      </div>
+
+      <div class="order-actions">
+        <a [routerLink]="['/orders/edit', order._id]" class="btn btn-sm btn-outline">Edit</a>
+        <button (click)="deleteOrder(order._id)" class="btn btn-sm btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>

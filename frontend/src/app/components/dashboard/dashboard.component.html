@@ -1,0 +1,61 @@
+<div class="page-container">
+  <div class="page-header">
+    <h2>Dashboard</h2>
+    <p>Overview and Weather Information</p>
+  </div>
+
+  <div class="dashboard-grid">
+    <!-- Weather Widget -->
+    <div class="widget weather-widget">
+      <div class="widget-header">
+        <h3>Weather conditions</h3>
+
+        <div class="search-box">
+          <input type="text" [(ngModel)]="searchCity" (ngModelChange)="onSearchChange($event)"
+            placeholder="Search city..." class="search-input" />
+          <span class="search-icon">🔍</span>
+        </div>
+      </div>
+
+      <div class="widget-content">
+        <div *ngIf="isLoading" class="widget-state">
+          <div class="loader"></div>
+        </div>
+
+        <div *ngIf="!isLoading && error" class="widget-state error">
+          <p>⚠️ {{ error }}</p>
+        </div>
+
+        <div *ngIf="!isLoading && !error && weather" class="weather-info">
+          <div class="weather-main">
+            <div class="weather-temp">
+              <span class="temp-value">{{ weather.temperature }}</span>
+              <span class="temp-unit">°C</span>
+            </div>
+          </div>
+
+          <div class="weather-details">
+            <h4 class="city-name">{{ weather.city }}</h4>
+            <p class="weather-desc">{{ weather.description | titlecase }}</p>
+            <div class="mock-badge" *ngIf="weather.isMock">Demo Data</div>
+
+            <div class="weather-metrics">
+              <div class="metric">
+                <span class="metric-label">Feels Like</span>
+                <span class="metric-value">{{ weather.feels_like }}°C</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Humidity</span>
+                <span class="metric-value">{{ weather.humidity }}%</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Wind</span>
+                <span class="metric-value">{{ weather.wind_speed }} m/s</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
